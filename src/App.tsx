@@ -5,18 +5,22 @@ import { SustainabilityStatsSection } from './components/SustainabilityStatsSect
 import { BusinessSolutionSection } from './components/BusinessSolutionSection';
 import { BagMarqueeSection } from './components/BagMarqueeSection';
 import { CustomStudioSection } from './components/CustomStudioSection';
+import { Footer } from './components/Footer';
 
 export function App() {
   return (
-    <main id="main-content">
-      <KvSection />
-      <BrandValueSection />
-      <BrandStorySection />
-      <SustainabilityStatsSection />
-      <BusinessSolutionSection />
-      <BagMarqueeSection />
-      <CustomStudioSection />
-    </main>
+    <>
+      <main id="main-content">
+        <KvSection />
+        <BrandValueSection />
+        <BrandStorySection />
+        <SustainabilityStatsSection />
+        <BusinessSolutionSection />
+        <BagMarqueeSection />
+        <CustomStudioSection />
+      </main>
+      <Footer />
+    </>
   );
 }
 

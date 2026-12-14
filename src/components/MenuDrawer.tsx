@@ -5,6 +5,7 @@ import './MenuDrawer.css';
 interface MenuDrawerProps {
   isOpen: boolean;
   onClose: () => void;
+  onCompanyNavigate?: () => void;
 }
 
 const MENU_GROUPS = [
@@ -34,7 +35,11 @@ const MENU_GROUPS = [
   },
 ];
 
-export const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
+export const MenuDrawer: React.FC<MenuDrawerProps> = ({
+  isOpen,
+  onClose,
+  onCompanyNavigate,
+}) => {
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -69,7 +74,10 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
                   type="button"
                   className="menu-col-title-btn"
                   style={{ color: group.color }}
-                  onClick={onClose}
+                  onClick={() => {
+                    if (group.title === 'COMPANY') onCompanyNavigate?.();
+                    onClose();
+                  }}
                 >
                   {group.title}
                 </button>

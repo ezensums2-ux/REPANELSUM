@@ -6,7 +6,7 @@ import facebookIcon from '../assets/images/icon/Facebook.svg';
 import './Footer.css';
 
 const TOP_NAV_LINKS = [
-  { label: '·COMPANY', targetId: 'section-brand-story' },
+  { label: '·COMPANY', targetId: 'company' },
   { label: '·BUSINESS', targetId: 'section-business-solution' },
   { label: '·PROJECT', targetId: 'section-bag-marquee' },
   { label: '·CUSTOM STUDIO', targetId: 'section-custom-studio' },
@@ -22,6 +22,11 @@ const POLICY_LINKS = [
 export const Footer: React.FC = () => {
   const handleLinkClick = (targetId: string) => {
     if (!targetId) return;
+    if (targetId === 'company') {
+      window.location.hash = targetId;
+      return;
+    }
+
     const el = document.getElementById(targetId);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });

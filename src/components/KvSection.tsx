@@ -4,7 +4,11 @@ import logoImg from '../assets/images/logo.png';
 import { MenuDrawer } from './MenuDrawer';
 import './KvSection.css';
 
-export const KvSection: React.FC = () => {
+interface KvSectionProps {
+  onCompanyNavigate: () => void;
+}
+
+export const KvSection: React.FC<KvSectionProps> = ({ onCompanyNavigate }) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleScrollDown = () => {
@@ -56,7 +60,11 @@ export const KvSection: React.FC = () => {
         </button>
       </section>
 
-      <MenuDrawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
+      <MenuDrawer
+        isOpen={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        onCompanyNavigate={onCompanyNavigate}
+      />
     </>
   );
 };

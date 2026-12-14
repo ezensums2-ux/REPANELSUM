@@ -1,0 +1,129 @@
+.main3-section {
+  position: relative;
+  width: 100%;
+  height: 850px;
+  padding-top: 40px;
+  padding-bottom: 80px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.main3-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(17, 19, 21, 0.58) 0%,
+    rgba(17, 19, 21, 0.28) 42%,
+    rgba(17, 19, 21, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.main3-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  align-items: start;
+}
+
+.main3-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 30px;
+}
+
+/* 왼쪽 상단 텍스트: 40px, 굵기 500, #FFFFFF */
+.main3-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  word-break: keep-all;
+}
+
+/* 버튼: 밑줄 없이 20px, 굵기 400, #FFFFFF + arrow.svg */
+.main3-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+
+.main3-btn-arrow {
+  width: 17px;
+  height: 16px;
+  display: block;
+  transition: transform var(--transition-fast);
+}
+
+.main3-btn:hover {
+  opacity: 0.8;
+}
+
+.main3-btn:hover .main3-btn-arrow {
+  transform: translateX(6px);
+}
+
+/* 반응형 대응 */
+@media (max-width: 1439px) {
+  .main3-section {
+    height: clamp(560px, 52vw, 850px);
+  }
+  .main3-title {
+    font-size: clamp(28px, 2.6vw, 40px);
+  }
+}
+
+@media (max-width: 1023px) {
+  .main3-section {
+    height: clamp(480px, 62vw, 640px);
+  }
+  .main3-title {
+    font-size: 28px;
+  }
+  .main3-btn {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .main3-section {
+    height: 540px;
+    background-position: 68% center;
+  }
+  .main3-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(17, 19, 21, 0.68) 0%,
+      rgba(17, 19, 21, 0.32) 60%,
+      rgba(17, 19, 21, 0.12) 100%
+    );
+  }
+  .main3-content {
+    gap: 24px;
+  }
+  .main3-title {
+    font-size: 23px;
+    line-height: 1.45;
+  }
+  .main3-btn {
+    font-size: 16px;
+  }
+}

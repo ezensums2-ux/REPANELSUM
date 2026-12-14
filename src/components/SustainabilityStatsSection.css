@@ -1,0 +1,132 @@
+/* 네 번째 섹션: 배경 #FFFFFF, 섹션 내부 간격 위 40px / 아래 80px */
+.stats-section {
+  width: 100%;
+  background-color: #FFFFFF;
+  padding-top: 40px;
+  padding-bottom: 80px;
+}
+
+.stats-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+/* 제목: 48px, 굵기 500, #353535 */
+.stats-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: #353535;
+}
+
+/* 가로 4단 레이아웃, 텍스트 가운데 정렬 */
+.stats-grid {
+  row-gap: 48px;
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.stats-number-row {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  white-space: nowrap;
+}
+
+/* 숫자: 60px, 굵기 700, 각 포인트 컬러 */
+.stats-number {
+  font-family: var(--font-sans);
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 단위(kg / 개): 35px, 굵기 700, #000000 */
+.stats-unit {
+  font-family: var(--font-sans);
+  font-size: 35px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #000000;
+}
+
+/* 항목명: 25px, 굵기 400, #000000 */
+.stats-label {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #000000;
+}
+
+/* 보조설명: 15px, 굵기 400, #8E8E8E */
+.stats-desc {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #8E8E8E;
+}
+
+/* 반응형 대응 */
+@media (max-width: 1599px) {
+  .stats-number {
+    font-size: clamp(40px, 3.3vw, 60px);
+  }
+  .stats-unit {
+    font-size: clamp(24px, 2vw, 35px);
+  }
+  .stats-label {
+    font-size: clamp(20px, 1.45vw, 25px);
+  }
+}
+
+@media (max-width: 1023px) {
+  .stats-header {
+    margin-bottom: 56px;
+  }
+  .stats-title {
+    font-size: 38px;
+  }
+  .stats-number {
+    font-size: 48px;
+  }
+  .stats-unit {
+    font-size: 28px;
+  }
+  .stats-label {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 767px) {
+  .stats-header {
+    margin-bottom: 44px;
+  }
+  .stats-title {
+    font-size: 30px;
+  }
+  .stats-number {
+    font-size: 44px;
+  }
+  .stats-unit {
+    font-size: 26px;
+  }
+  .stats-label {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,84 @@
+:root {
+  /* Core Brand Colors */
+  --color-ochre: #D59902;
+  --color-cobalt: #002BC8;
+  --color-orange: #F85301;
+  --color-green: #02510D;
+
+  /* Neutral Palette — Industrial Concrete & Ink */
+  --color-ink: #111315;
+  --color-ink-soft: #2B2F36;
+  --color-muted: #5C626E;
+  --color-subtle: #8C93A0;
+  --color-border: #DFDFDA;
+  --color-border-strong: #C4C4BC;
+  --color-surface: #FFFFFF;
+  --color-canvas: #F5F5F2;
+  --color-canvas-alt: #ECECE6;
+
+  /* Semantic Color Aliases */
+  --color-tarp: var(--color-ochre);
+  --color-tube: var(--color-green);
+  --color-seat: var(--color-cobalt);
+  --color-belt: var(--color-orange);
+
+  /* Typography */
+  --font-sans: 'NexonLv2Gothic', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+
+  /* 1920x850 & 12-Column Stretch Grid Tokens */
+  --grid-columns: 12;
+  --grid-margin: 240px;
+  --grid-gutter: 24px;
+  --header-height: 76px;
+  --hero-height: 850px;
+
+  /* Elevation & Radius */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-card: 0 12px 32px rgba(17, 19, 21, 0.06);
+  --shadow-dropdown: 0 20px 44px rgba(17, 19, 21, 0.12);
+  --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fluid scaling from 1920px down to tablet & mobile */
+@media (max-width: 1919px) {
+  :root {
+    --grid-margin: clamp(80px, 12.5vw, 240px);
+  }
+}
+
+@media (max-width: 1439px) {
+  :root {
+    --grid-margin: 64px;
+    --hero-height: 760px;
+  }
+}
+
+@media (max-width: 1279px) {
+  :root {
+    --grid-margin: 40px;
+    --grid-gutter: 20px;
+    --hero-height: auto;
+  }
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --grid-columns: 8;
+    --grid-margin: 32px;
+    --grid-gutter: 16px;
+    --header-height: 68px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --grid-columns: 4;
+    --grid-margin: 20px;
+    --grid-gutter: 16px;
+    --header-height: 64px;
+  }
+}

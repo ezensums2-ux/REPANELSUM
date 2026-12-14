@@ -1,0 +1,132 @@
+/* 여섯 번째 섹션: 배경 #FFFFFF, 섹션 내부 위 40px / 아래 80px */
+.marquee-section {
+  width: 100%;
+  background-color: #FFFFFF;
+  padding-top: 40px;
+  padding-bottom: 80px;
+  overflow: hidden;
+}
+
+.marquee-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+/* 제목: 48px, 굵기 500, #353535 */
+.marquee-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: #353535;
+  word-break: keep-all;
+}
+
+.marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: bagSlideLeft 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding-right: 36px;
+}
+
+.marquee-item {
+  width: 300px;
+  height: 300px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFFFF;
+}
+
+.marquee-bag-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform var(--transition-base);
+}
+
+.marquee-item:hover .marquee-bag-img {
+  transform: scale(1.05);
+}
+
+@keyframes bagSlideLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-viewport {
+    overflow-x: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* 반응형 대응 */
+@media (max-width: 1439px) {
+  .marquee-title {
+    font-size: clamp(32px, 3vw, 48px);
+  }
+  .marquee-item {
+    width: 260px;
+    height: 260px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .marquee-header {
+    margin-bottom: 56px;
+  }
+  .marquee-title {
+    font-size: 36px;
+  }
+  .marquee-group {
+    gap: 24px;
+    padding-right: 24px;
+  }
+  .marquee-item {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+@media (max-width: 767px) {
+  .marquee-header {
+    margin-bottom: 44px;
+  }
+  .marquee-title {
+    font-size: 28px;
+  }
+  .marquee-group {
+    gap: 18px;
+    padding-right: 18px;
+  }
+  .marquee-item {
+    width: 170px;
+    height: 170px;
+  }
+}

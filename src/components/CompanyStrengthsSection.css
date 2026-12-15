@@ -1,0 +1,60 @@
+.company-strengths-section {
+  padding: 100px var(--grid-margin);
+  background-color: #000;
+  color: #fff;
+}
+
+.company-strengths-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.company-strength {
+  margin: 0 0 100px;
+  text-align: center;
+}
+
+.company-strength:last-child {
+  margin-bottom: 0;
+}
+
+.company-strength img {
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.company-strength p {
+  margin: 40px 0 0;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.company-strength p strong {
+  font-size: 50px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .company-strengths-section {
+    padding-block: 64px;
+  }
+
+  .company-strength {
+    margin-bottom: 72px;
+  }
+
+  .company-strength p {
+    margin-top: 32px;
+    font-size: 20px;
+  }
+
+  .company-strength p strong {
+    font-size: 32px;
+  }
+}

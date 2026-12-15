@@ -3,6 +3,8 @@ import companyKv from '../assets/images/company-kv.jpg';
 import { MenuDrawer } from './MenuDrawer';
 import { CompanyStorySection } from './CompanyStorySection';
 import { CompanyMaterialSection } from './CompanyMaterialSection';
+import { CompanyStrengthsSection } from './CompanyStrengthsSection';
+import { Footer } from './Footer';
 import './KvSection.css';
 import './CompanyKvSection.css';
 
@@ -41,8 +43,10 @@ export const CompanyKvSection: React.FC = () => {
         </section>
         <CompanyStorySection />
         <CompanyMaterialSection />
+        <CompanyStrengthsSection />
       </main>
 
+      <Footer />
       <MenuDrawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
     </>
   );

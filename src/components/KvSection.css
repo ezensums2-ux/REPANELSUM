@@ -44,11 +44,22 @@
   align-items: center;
   justify-content: center;
   z-index: 1100;
-  transition: opacity var(--transition-fast);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
 }
 
-.kv-menu-btn.is-open {
+.kv-menu-btn.is-open,
+.kv-menu-btn.is-floating {
   position: fixed;
+}
+
+.kv-menu-btn.is-floating .kv-menu-lines span {
+  background-color: #353535;
+}
+
+.kv-menu-btn.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px);
 }
 
 .kv-menu-btn:hover {

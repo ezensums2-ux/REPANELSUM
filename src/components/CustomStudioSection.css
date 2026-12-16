@@ -32,6 +32,23 @@
   text-align: center;
 }
 
+.main5-reveal-text {
+  clip-path: polygon(0 0, -20% 0, -40% 100%, 0 100%);
+  transition: clip-path 1.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main5-title.main5-reveal-text {
+  transition-delay: 0ms;
+}
+
+.main5-desc.main5-reveal-text {
+  transition-delay: 260ms;
+}
+
+.main5-reveal-text.is-visible {
+  clip-path: polygon(0 0, 120% 0, 100% 100%, 0 100%);
+}
+
 /* 메인 타이틀: 50px, 굵기 700, #FFFFFF, 아래 간격 20px */
 .main5-title {
   margin: 0 0 20px;
@@ -132,5 +149,12 @@
   }
   .main5-btn {
     padding: 14px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main5-reveal-text {
+    clip-path: none;
+    transition: none;
   }
 }

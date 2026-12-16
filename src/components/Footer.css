@@ -135,6 +135,17 @@
   transition: color var(--transition-fast), opacity var(--transition-fast);
 }
 
+.footer-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-home-icon {
+  width: 15px;
+  height: 14px;
+}
+
 .footer-text-btn:hover {
   color: #FFFFFF;
 }

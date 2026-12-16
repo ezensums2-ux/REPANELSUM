@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import companyKv from '../assets/images/company-kv.jpg';
+import { useScrollMenuVisibility } from '../hooks/useScrollMenuVisibility';
 import { MenuDrawer } from './MenuDrawer';
 import { CompanyStorySection } from './CompanyStorySection';
 import { CompanyMaterialSection } from './CompanyMaterialSection';
@@ -8,23 +9,65 @@ import { Footer } from './Footer';
 import './KvSection.css';
 import './CompanyKvSection.css';
 
-export const CompanyKvSection: React.FC = () => {
+interface CompanyKvSectionProps {
+  onCompanyNavigate: () => void;
+  onHomeNavigate: () => void;
+  onBrandIntroNavigate: () => void;
+  onBusinessNavigate: () => void;
+  onCustomStudioNavigate: () => void;
+  onNewsNavigate: () => void;
+}
+
+export const CompanyKvSection: React.FC<CompanyKvSectionProps> = ({
+  onCompanyNavigate,
+  onHomeNavigate,
+  onBrandIntroNavigate,
+  onBusinessNavigate,
+  onCustomStudioNavigate,
+  onNewsNavigate,
+}) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { isVisible: menuVisible, isFloating: menuFloating } =
+    useScrollMenuVisibility();
+
+  useEffect(() => {
+    const handleCompanyHashNavigation = () => {
+      if (window.location.hash === '#company-story') {
+        document
+          .getElementById('section-company-story')
+          ?.scrollIntoView({ behavior: 'smooth' });
+      } else if (window.location.hash === '#company') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    handleCompanyHashNavigation();
+    window.addEventListener('hashchange', handleCompanyHashNavigation);
+    return () => window.removeEventListener('hashchange', handleCompanyHashNavigation);
+  }, []);
 
   return (
     <>
       <main id="main-content">
         <section
+          id="company-kv"
           className="company-kv-section"
           style={{ backgroundImage: `url(${companyKv})` }}
           aria-label="Company"
         >
           <button
             type="button"
-            className={`kv-menu-btn ${menuOpen ? 'is-open' : ''}`}
+            className={[
+              'kv-menu-btn',
+              menuOpen ? 'is-open' : '',
+              menuFloating ? 'is-floating' : '',
+              !menuVisible && !menuOpen ? 'is-hidden' : '',
+            ].filter(Boolean).join(' ')}
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? '메뉴 닫기' : '전체 메뉴 열기'}
             aria-expanded={menuOpen}
+            aria-hidden={!menuVisible && !menuOpen}
+            tabIndex={!menuVisible && !menuOpen ? -1 : undefined}
           >
             <span className="kv-menu-lines" aria-hidden="true">
               <span />
@@ -46,8 +89,17 @@ export const CompanyKvSection: React.FC = () => {
         <CompanyStrengthsSection />
       </main>
 
-      <Footer />
-      <MenuDrawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
+      <Footer onNewsNavigate={onNewsNavigate} />
+      <MenuDrawer
+        isOpen={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        onCompanyNavigate={onCompanyNavigate}
+        onHomeNavigate={onHomeNavigate}
+        onBrandIntroNavigate={onBrandIntroNavigate}
+        onBusinessNavigate={onBusinessNavigate}
+        onCustomStudioNavigate={onCustomStudioNavigate}
+        onNewsNavigate={onNewsNavigate}
+      />
     </>
   );
 };

@@ -49,6 +49,26 @@
   word-break: keep-all;
 }
 
+.main3-reveal-line {
+  display: block;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 650ms ease, transform 650ms ease;
+}
+
+.main3-reveal-line.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.main3-reveal-line:nth-child(2) {
+  transition-delay: 180ms;
+}
+
+.main3-reveal-line:nth-child(3) {
+  transition-delay: 360ms;
+}
+
 /* 버튼: 밑줄 없이 20px, 굵기 400, #FFFFFF + arrow.svg */
 .main3-btn {
   display: inline-flex;
@@ -107,6 +127,14 @@
   .main3-section {
     height: 540px;
     background-position: 68% center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .main3-reveal-line {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
   .main3-scrim {
     background: linear-gradient(

@@ -1,28 +1,56 @@
 import React from 'react';
 import footerBg from '../assets/images/footer-bg.png';
+import homeIcon from '../assets/images/icon/HOME.svg';
 import youtubeIcon from '../assets/images/icon/youtube.svg';
 import instagramIcon from '../assets/images/icon/instagram.svg';
 import facebookIcon from '../assets/images/icon/Facebook.svg';
 import './Footer.css';
 
 const TOP_NAV_LINKS = [
+  { label: 'HOME', targetId: 'home', icon: homeIcon },
   { label: '·COMPANY', targetId: 'company' },
-  { label: '·BUSINESS', targetId: 'section-business-solution' },
+  { label: '·BUSINESS', targetId: 'business' },
   { label: '·PROJECT', targetId: 'section-bag-marquee' },
-  { label: '·CUSTOM STUDIO', targetId: 'section-custom-studio' },
+  { label: '·CUSTOM STUDIO', targetId: 'custom-studio' },
 ];
 
 const POLICY_LINKS = [
-  { label: '공지·소식', targetId: 'section-brand-value' },
+  { label: '공지·소식', targetId: 'news' },
   { label: '·문의하기', targetId: 'section-custom-studio' },
   { label: '·이용약관', targetId: '' },
   { label: '·개인정보처리방침', targetId: '' },
 ];
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onNewsNavigate: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onNewsNavigate }) => {
   const handleLinkClick = (targetId: string) => {
     if (!targetId) return;
+    if (targetId === 'home') {
+      if (window.location.hash) window.location.hash = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     if (targetId === 'company') {
+      if (window.location.hash === '#company') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      window.location.hash = targetId;
+      return;
+    }
+    if (targetId === 'news') {
+      onNewsNavigate();
+      return;
+    }
+    if (targetId === 'business' || targetId === 'custom-studio') {
+      if (window.location.hash === `#${targetId}`) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
       window.location.hash = targetId;
       return;
     }
@@ -77,9 +105,12 @@ export const Footer: React.FC = () => {
               <button
                 key={item.label}
                 type="button"
-                className="footer-text-btn"
+                className={`footer-text-btn ${'icon' in item ? 'footer-home-btn' : ''}`}
                 onClick={() => handleLinkClick(item.targetId)}
               >
+                {'icon' in item && (
+                  <img src={item.icon} alt="" className="footer-home-icon" />
+                )}
                 {item.label}
               </button>
             ))}

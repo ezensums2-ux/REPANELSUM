@@ -41,7 +41,11 @@ const STORIES = [
 ] as const;
 
 export const CompanyStorySection: React.FC = () => (
-  <section className="company-story-section" aria-labelledby="company-story-title">
+  <section
+    id="section-company-story"
+    className="company-story-section"
+    aria-labelledby="company-story-title"
+  >
     <div className="company-story-inner">
       <h2 id="company-story-title">버려진 것의 가치를 다시 생각합니다.</h2>
       <div className="company-story-list">

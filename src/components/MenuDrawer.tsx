@@ -1,11 +1,17 @@
 import React, { useEffect } from 'react';
 import menuBg from '../assets/images/menu-bg.jpg';
+import homeIcon from '../assets/images/icon/HOME.svg';
 import './MenuDrawer.css';
 
 interface MenuDrawerProps {
   isOpen: boolean;
   onClose: () => void;
+  onHomeNavigate?: () => void;
   onCompanyNavigate?: () => void;
+  onBrandIntroNavigate?: () => void;
+  onBusinessNavigate?: () => void;
+  onCustomStudioNavigate?: () => void;
+  onNewsNavigate?: () => void;
 }
 
 const MENU_GROUPS = [
@@ -38,7 +44,12 @@ const MENU_GROUPS = [
 export const MenuDrawer: React.FC<MenuDrawerProps> = ({
   isOpen,
   onClose,
+  onHomeNavigate,
   onCompanyNavigate,
+  onBrandIntroNavigate,
+  onBusinessNavigate,
+  onCustomStudioNavigate,
+  onNewsNavigate,
 }) => {
   useEffect(() => {
     if (!isOpen) return;
@@ -64,6 +75,18 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
       aria-label="전체 메뉴"
     >
       <div className="menu-shell">
+        <button
+          type="button"
+          className="menu-home-btn"
+          onClick={() => {
+            onClose();
+            onHomeNavigate?.();
+          }}
+        >
+          <img src={homeIcon} alt="" className="menu-home-icon" />
+          HOME
+        </button>
+
         {/* 섹션 가운데(가로·세로 중앙) 배치된 4대 메뉴 */}
         <div className="menu-center-stage">
           <nav className="menu-columns-grid" aria-label="주 메뉴">
@@ -76,6 +99,8 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   style={{ color: group.color }}
                   onClick={() => {
                     if (group.title === 'COMPANY') onCompanyNavigate?.();
+                    if (group.title === 'BUSINESS') onBusinessNavigate?.();
+                    if (group.title === 'CUSTOM STUDIO') onCustomStudioNavigate?.();
                     onClose();
                   }}
                 >
@@ -85,7 +110,17 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                 <ul className="menu-col-sublist">
                   {group.items.map((sub) => (
                     <li key={sub}>
-                      <button type="button" className="menu-col-sublink" onClick={onClose}>
+                      <button
+                        type="button"
+                        className="menu-col-sublink"
+                        onClick={() => {
+                          if (sub === '브랜드 소개') onBrandIntroNavigate?.();
+                          if (sub === '공지 · 소식') onNewsNavigate?.();
+                          if (sub === '사업 소개') onBusinessNavigate?.();
+                          if (sub === '나만의 가방 만들기') onCustomStudioNavigate?.();
+                          onClose();
+                        }}
+                      >
                         {sub}
                       </button>
                     </li>
@@ -100,7 +135,14 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
         <div className="menu-bottom-area">
           <div className="menu-bottom-divider" aria-hidden="true" />
           <div className="menu-bottom-actions">
-            <button type="button" className="menu-action-btn" onClick={onClose}>
+            <button
+              type="button"
+              className="menu-action-btn"
+              onClick={() => {
+                onClose();
+                onNewsNavigate?.();
+              }}
+            >
               공지 · 소식
             </button>
             <button type="button" className="menu-action-btn" onClick={onClose}>

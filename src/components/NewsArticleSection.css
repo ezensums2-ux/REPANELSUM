@@ -1,0 +1,245 @@
+.news-article-page {
+  width: 100%;
+}
+
+.news-article-inner {
+  width: calc(100% - 2 * var(--grid-margin));
+  max-width: 1197px;
+  margin-inline: auto;
+  padding-block: 80px;
+}
+
+.news-article-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #353535;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.news-article-back-link img {
+  width: 17px;
+  height: 16px;
+  filter: brightness(0);
+  transform: rotate(180deg);
+}
+
+.news-article-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 40px;
+}
+
+.news-article-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 7px;
+  background: rgba(213, 153, 2, 0.3);
+  color: #D59902;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.news-article-heading h1 {
+  margin: 20px 0 0;
+  color: #353535;
+  font-size: 35px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.news-article-heading time {
+  margin-top: 20px;
+  color: #8E8E8E;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.news-article-divider {
+  width: 100%;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  background-color: #353535;
+}
+
+.news-article-heading-divider {
+  margin: 20px 0 0;
+}
+
+.news-article-image {
+  width: 100%;
+  height: auto;
+  margin-top: 40px;
+}
+
+.news-article-body {
+  margin-top: 40px;
+  color: #353535;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.news-article-body p {
+  margin: 0 0 20px;
+}
+
+.news-article-body h2 {
+  margin: 28px 0 16px;
+  color: #353535;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.news-article-spec {
+  margin-top: 40px;
+  padding: 33px 374px 33px 40px;
+  border-left: 5px solid #D59902;
+  background-color: #EDEDED;
+  color: #353535;
+}
+
+.news-article-spec h2 {
+  margin: 0 0 20px;
+  color: #D59902;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.news-article-spec ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.news-article-spec strong {
+  font-weight: 600;
+}
+
+.news-article-footer-divider {
+  margin: 40px 0 0;
+}
+
+.news-article-post-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.news-article-post-nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.news-article-post-nav img {
+  width: 9px;
+  height: 16px;
+}
+
+.news-article-post-nav .is-active {
+  color: #353535;
+  cursor: pointer;
+}
+
+.news-article-post-nav .is-active img {
+  filter: brightness(0.4);
+}
+
+.news-article-post-nav .is-disabled {
+  color: #8E8E8E;
+  cursor: default;
+}
+
+.news-article-post-nav .is-disabled img {
+  filter: grayscale(1) brightness(1.8);
+}
+
+.news-article-list-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.news-article-list-action button {
+  padding: 10px 20px;
+  border: 1px solid #353535;
+  border-radius: 2px;
+  background: transparent;
+  color: #353535;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.news-article-list-action button:hover {
+  background-color: #353535;
+  color: #FFFFFF;
+}
+
+@media (max-width: 1023px) {
+  .news-article-spec {
+    padding-right: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .news-article-inner {
+    padding-block: 48px;
+  }
+
+  .news-article-heading h1 {
+    font-size: 27px;
+  }
+
+  .news-article-heading time {
+    font-size: 18px;
+  }
+
+  .news-article-image {
+    margin-top: 28px;
+  }
+
+  .news-article-spec {
+    padding: 24px 20px;
+  }
+
+  .news-article-spec h2 {
+    font-size: 18px;
+  }
+
+  .news-article-spec ul {
+    font-size: 14px;
+  }
+}

@@ -1,15 +1,30 @@
 import React, { useState } from 'react';
 import kvBg from '../assets/images/kv-bg.jpg';
 import logoImg from '../assets/images/logo.png';
+import { useScrollMenuVisibility } from '../hooks/useScrollMenuVisibility';
 import { MenuDrawer } from './MenuDrawer';
 import './KvSection.css';
 
 interface KvSectionProps {
   onCompanyNavigate: () => void;
+  onHomeNavigate: () => void;
+  onBrandIntroNavigate: () => void;
+  onBusinessNavigate: () => void;
+  onCustomStudioNavigate: () => void;
+  onNewsNavigate: () => void;
 }
 
-export const KvSection: React.FC<KvSectionProps> = ({ onCompanyNavigate }) => {
+export const KvSection: React.FC<KvSectionProps> = ({
+  onCompanyNavigate,
+  onHomeNavigate,
+  onBrandIntroNavigate,
+  onBusinessNavigate,
+  onCustomStudioNavigate,
+  onNewsNavigate,
+}) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { isVisible: menuVisible, isFloating: menuFloating } =
+    useScrollMenuVisibility();
 
   const handleScrollDown = () => {
     const nextSection = document.getElementById('section-brand-value');
@@ -30,10 +45,17 @@ export const KvSection: React.FC<KvSectionProps> = ({ onCompanyNavigate }) => {
         {/* 오른쪽 상단 메뉴 버튼 (클릭 시 X 모양으로 전환) */}
         <button
           type="button"
-          className={`kv-menu-btn ${menuOpen ? 'is-open' : ''}`}
+          className={[
+            'kv-menu-btn',
+            menuOpen ? 'is-open' : '',
+            menuFloating ? 'is-floating' : '',
+            !menuVisible && !menuOpen ? 'is-hidden' : '',
+          ].filter(Boolean).join(' ')}
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-label={menuOpen ? '메뉴 닫기' : '전체 메뉴 열기'}
           aria-expanded={menuOpen}
+          aria-hidden={!menuVisible && !menuOpen}
+          tabIndex={!menuVisible && !menuOpen ? -1 : undefined}
         >
           <span className="kv-menu-lines" aria-hidden="true">
             <span />
@@ -64,6 +86,11 @@ export const KvSection: React.FC<KvSectionProps> = ({ onCompanyNavigate }) => {
         isOpen={menuOpen}
         onClose={() => setMenuOpen(false)}
         onCompanyNavigate={onCompanyNavigate}
+        onHomeNavigate={onHomeNavigate}
+        onBrandIntroNavigate={onBrandIntroNavigate}
+        onBusinessNavigate={onBusinessNavigate}
+        onCustomStudioNavigate={onCustomStudioNavigate}
+        onNewsNavigate={onNewsNavigate}
       />
     </>
   );

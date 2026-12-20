@@ -10,6 +10,8 @@ interface KvSectionProps {
   onHomeNavigate: () => void;
   onBrandIntroNavigate: () => void;
   onBusinessNavigate: () => void;
+  onBusinessIntroNavigate: () => void;
+  onSustainabilityNavigate: () => void;
   onCustomStudioNavigate: () => void;
   onNewsNavigate: () => void;
 }
@@ -19,6 +21,8 @@ export const KvSection: React.FC<KvSectionProps> = ({
   onHomeNavigate,
   onBrandIntroNavigate,
   onBusinessNavigate,
+  onBusinessIntroNavigate,
+  onSustainabilityNavigate,
   onCustomStudioNavigate,
   onNewsNavigate,
 }) => {
@@ -89,6 +93,8 @@ export const KvSection: React.FC<KvSectionProps> = ({
         onHomeNavigate={onHomeNavigate}
         onBrandIntroNavigate={onBrandIntroNavigate}
         onBusinessNavigate={onBusinessNavigate}
+        onBusinessIntroNavigate={onBusinessIntroNavigate}
+        onSustainabilityNavigate={onSustainabilityNavigate}
         onCustomStudioNavigate={onCustomStudioNavigate}
         onNewsNavigate={onNewsNavigate}
       />

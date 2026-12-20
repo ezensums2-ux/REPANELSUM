@@ -14,6 +14,8 @@ interface CompanyKvSectionProps {
   onHomeNavigate: () => void;
   onBrandIntroNavigate: () => void;
   onBusinessNavigate: () => void;
+  onBusinessIntroNavigate: () => void;
+  onSustainabilityNavigate: () => void;
   onCustomStudioNavigate: () => void;
   onNewsNavigate: () => void;
 }
@@ -23,6 +25,8 @@ export const CompanyKvSection: React.FC<CompanyKvSectionProps> = ({
   onHomeNavigate,
   onBrandIntroNavigate,
   onBusinessNavigate,
+  onBusinessIntroNavigate,
+  onSustainabilityNavigate,
   onCustomStudioNavigate,
   onNewsNavigate,
 }) => {
@@ -97,6 +101,8 @@ export const CompanyKvSection: React.FC<CompanyKvSectionProps> = ({
         onHomeNavigate={onHomeNavigate}
         onBrandIntroNavigate={onBrandIntroNavigate}
         onBusinessNavigate={onBusinessNavigate}
+        onBusinessIntroNavigate={onBusinessIntroNavigate}
+        onSustainabilityNavigate={onSustainabilityNavigate}
         onCustomStudioNavigate={onCustomStudioNavigate}
         onNewsNavigate={onNewsNavigate}
       />

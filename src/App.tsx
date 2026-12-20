@@ -13,6 +13,12 @@ import { BrandValueSection } from './components/BrandValueSection';
 import { BrandStorySection } from './components/BrandStorySection';
 import { SustainabilityStatsSection } from './components/SustainabilityStatsSection';
 import { BusinessSolutionSection } from './components/BusinessSolutionSection';
+import { BusinessKvSection } from './components/BusinessKvSection';
+import { BusinessMaterialsSection } from './components/BusinessMaterialsSection';
+import { BusinessProcessSection } from './components/BusinessProcessSection';
+import { BusinessArchiveSection } from './components/BusinessArchiveSection';
+import { BusinessBannerSection } from './components/BusinessBannerSection';
+import { SustainabilityKvSection } from './components/SustainabilityKvSection';
 import { BagMarqueeSection } from './components/BagMarqueeSection';
 import { CustomStudioSection } from './components/CustomStudioSection';
 import { Footer } from './components/Footer';
@@ -36,7 +42,11 @@ export function App() {
       window.location.hash === '#news-list',
   );
   const [isBusinessPage, setIsBusinessPage] = useState(
-    window.location.hash === '#business',
+    window.location.hash === '#business' ||
+      window.location.hash === '#business-intro',
+  );
+  const [isSustainabilityPage, setIsSustainabilityPage] = useState(
+    window.location.hash === '#sustainability',
   );
   const [isCustomStudioPage, setIsCustomStudioPage] = useState(
     window.location.hash === '#custom-studio',
@@ -52,7 +62,11 @@ export function App() {
         window.location.hash === '#news' ||
           window.location.hash === '#news-list',
       );
-      setIsBusinessPage(window.location.hash === '#business');
+      setIsBusinessPage(
+        window.location.hash === '#business' ||
+          window.location.hash === '#business-intro',
+      );
+      setIsSustainabilityPage(window.location.hash === '#sustainability');
       setIsCustomStudioPage(window.location.hash === '#custom-studio');
       setNewsArticleId(getNewsArticleId(window.location.hash));
       setIsCompanyPage(
@@ -64,6 +78,16 @@ export function App() {
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
+
+  useEffect(() => {
+    if (!isBusinessPage || window.location.hash !== '#business-intro') return;
+
+    window.requestAnimationFrame(() => {
+      document
+        .getElementById('business-materials-section')
+        ?.scrollIntoView({ behavior: 'smooth' });
+    });
+  }, [isBusinessPage]);
 
   const navigateToCompany = () => {
     if (window.location.hash === '#company') {
@@ -86,12 +110,41 @@ export function App() {
   };
 
   const navigateToBusiness = () => {
-    if (window.location.hash === '#business') {
+    if (
+      window.location.hash === '#business' ||
+      window.location.hash === '#business-intro'
+    ) {
+      if (window.location.hash !== '#business') {
+        window.location.hash = 'business';
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
     window.location.hash = 'business';
+  };
+
+  const navigateToBusinessIntro = () => {
+    if (
+      window.location.hash === '#business' ||
+      window.location.hash === '#business-intro'
+    ) {
+      document
+        .getElementById('business-materials-section')
+        ?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
+    window.location.hash = 'business-intro';
+  };
+
+  const navigateToSustainability = () => {
+    if (window.location.hash === '#sustainability') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    window.location.hash = 'sustainability';
   };
 
   const navigateToCustomStudio = () => {
@@ -148,6 +201,8 @@ export function App() {
         onHomeNavigate={navigateToHome}
         onBrandIntroNavigate={navigateToBrandIntro}
         onBusinessNavigate={navigateToBusiness}
+        onBusinessIntroNavigate={navigateToBusinessIntro}
+        onSustainabilityNavigate={navigateToSustainability}
         onCustomStudioNavigate={navigateToCustomStudio}
         onNewsNavigate={navigateToNews}
       />
@@ -169,7 +224,43 @@ export function App() {
     return (
       <>
         <main id="main-content">
-          <BusinessSolutionSection onBusinessNavigate={navigateToBusiness} />
+          <BusinessKvSection
+            onCompanyNavigate={navigateToCompany}
+            onHomeNavigate={navigateToHome}
+            onBrandIntroNavigate={navigateToBrandIntro}
+            onBusinessNavigate={navigateToBusiness}
+            onBusinessIntroNavigate={navigateToBusinessIntro}
+            onSustainabilityNavigate={navigateToSustainability}
+            onCustomStudioNavigate={navigateToCustomStudio}
+            onNewsNavigate={navigateToNews}
+            title="도로 위의 소재를 일상의 가치로."
+            description="이동수단에서 시작된 소재의 여정을 새로운 디자인과 기술로 이어갑니다."
+            ariaLabel="사업 소개"
+          />
+          <BusinessMaterialsSection />
+          <BusinessProcessSection />
+          <BusinessArchiveSection />
+          <BusinessBannerSection />
+        </main>
+        <Footer onNewsNavigate={navigateToNews} />
+      </>
+    );
+  }
+
+  if (isSustainabilityPage) {
+    return (
+      <>
+        <main id="main-content">
+          <SustainabilityKvSection
+            onCompanyNavigate={navigateToCompany}
+            onHomeNavigate={navigateToHome}
+            onBrandIntroNavigate={navigateToBrandIntro}
+            onBusinessNavigate={navigateToBusiness}
+            onBusinessIntroNavigate={navigateToBusinessIntro}
+            onSustainabilityNavigate={navigateToSustainability}
+            onCustomStudioNavigate={navigateToCustomStudio}
+            onNewsNavigate={navigateToNews}
+          />
         </main>
         <Footer onNewsNavigate={navigateToNews} />
       </>
@@ -194,6 +285,8 @@ export function App() {
         onHomeNavigate={navigateToHome}
         onBrandIntroNavigate={navigateToBrandIntro}
         onBusinessNavigate={navigateToBusiness}
+        onBusinessIntroNavigate={navigateToBusinessIntro}
+        onSustainabilityNavigate={navigateToSustainability}
         onCustomStudioNavigate={navigateToCustomStudio}
         onNewsNavigate={navigateToNews}
         onProjectArticleNavigate={navigateToNewsArticle}
@@ -211,6 +304,8 @@ export function App() {
           onHomeNavigate={navigateToHome}
           onBrandIntroNavigate={navigateToBrandIntro}
           onBusinessNavigate={navigateToBusiness}
+          onBusinessIntroNavigate={navigateToBusinessIntro}
+          onSustainabilityNavigate={navigateToSustainability}
           onCustomStudioNavigate={navigateToCustomStudio}
           onNewsNavigate={navigateToNews}
         />

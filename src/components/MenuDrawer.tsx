@@ -10,6 +10,8 @@ interface MenuDrawerProps {
   onCompanyNavigate?: () => void;
   onBrandIntroNavigate?: () => void;
   onBusinessNavigate?: () => void;
+  onBusinessIntroNavigate?: () => void;
+  onSustainabilityNavigate?: () => void;
   onCustomStudioNavigate?: () => void;
   onNewsNavigate?: () => void;
 }
@@ -48,6 +50,8 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
   onCompanyNavigate,
   onBrandIntroNavigate,
   onBusinessNavigate,
+  onBusinessIntroNavigate,
+  onSustainabilityNavigate,
   onCustomStudioNavigate,
   onNewsNavigate,
 }) => {
@@ -116,7 +120,8 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         onClick={() => {
                           if (sub === '브랜드 소개') onBrandIntroNavigate?.();
                           if (sub === '공지 · 소식') onNewsNavigate?.();
-                          if (sub === '사업 소개') onBusinessNavigate?.();
+                          if (sub === '사업 소개') onBusinessIntroNavigate?.();
+                          if (sub === '지속가능경영') onSustainabilityNavigate?.();
                           if (sub === '나만의 가방 만들기') onCustomStudioNavigate?.();
                           onClose();
                         }}

@@ -1,0 +1,159 @@
+.business-materials-section {
+  padding: 80px var(--grid-margin) 160px;
+  background-color: #fff;
+}
+
+.business-materials-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.business-materials-inner h2 {
+  margin: 0;
+  color: #353535;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.business-materials-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 23px;
+  margin-top: 80px;
+}
+
+.business-materials-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.business-material-card {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  outline: none;
+}
+
+.business-material-card > img {
+  transition: transform 500ms ease;
+}
+
+.business-material-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+
+.business-material-overlay h3,
+.business-material-overlay p,
+.business-material-divider {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 350ms ease, transform 350ms ease;
+}
+
+.business-material-overlay h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  transition-delay: 80ms;
+}
+
+.business-material-divider {
+  width: 200px;
+  max-width: 100%;
+  height: 1px;
+  flex: none;
+  background-color: #fff;
+  transition-delay: 200ms;
+}
+
+.business-material-overlay p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  word-break: keep-all;
+  transition-delay: 320ms;
+}
+
+.business-material-card:hover .business-material-overlay,
+.business-material-card:focus-visible .business-material-overlay {
+  opacity: 1;
+}
+
+.business-material-card:hover .business-material-overlay h3,
+.business-material-card:hover .business-material-divider,
+.business-material-card:hover .business-material-overlay p,
+.business-material-card:focus-visible .business-material-overlay h3,
+.business-material-card:focus-visible .business-material-divider,
+.business-material-card:focus-visible .business-material-overlay p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.business-material-card:focus-visible {
+  outline: 2px solid #353535;
+  outline-offset: 3px;
+}
+
+.business-material-card:hover > img {
+  transform: scale(1.03);
+}
+
+@media (max-width: 1023px) {
+  .business-materials-section {
+    padding-block: 64px 80px;
+  }
+
+  .business-materials-inner h2 {
+    font-size: 40px;
+  }
+
+  .business-materials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 64px;
+  }
+}
+
+@media (max-width: 767px) {
+  .business-materials-section {
+    padding-block: 48px 64px;
+  }
+
+  .business-materials-inner h2 {
+    font-size: 30px;
+  }
+
+  .business-materials-grid {
+    gap: 16px;
+    margin-top: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .business-material-card > img,
+  .business-material-overlay,
+  .business-material-overlay h3,
+  .business-material-overlay p,
+  .business-material-divider {
+    transition: none;
+  }
+}

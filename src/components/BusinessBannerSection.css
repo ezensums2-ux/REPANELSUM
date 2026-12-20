@@ -1,0 +1,112 @@
+.business-banner-section {
+  display: grid;
+  min-height: 360px;
+  place-items: center;
+  padding: 80px var(--grid-margin);
+  background-color: #292929;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.business-banner-content {
+  width: 100%;
+  text-align: center;
+}
+
+.business-banner-content h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 35px;
+  font-weight: 500;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.business-banner-actions {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.business-banner-button {
+  display: inline-flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 20px 24px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.business-banner-button img {
+  display: block;
+  width: 17px;
+  height: 16px;
+  flex: none;
+}
+
+.business-banner-button-primary {
+  border-color: #002bc8;
+  background-color: #002bc8;
+  color: #fff;
+}
+
+.business-banner-button-secondary {
+  border-color: #353535;
+  background-color: #fff;
+  color: #353535;
+}
+
+.business-banner-button-secondary img {
+  filter: brightness(0) saturate(100%) invert(18%);
+}
+
+.business-banner-button-primary:hover {
+  background-color: #001f94;
+}
+
+.business-banner-button-secondary:hover {
+  background-color: #f0f0f0;
+}
+
+.business-banner-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .business-banner-section {
+    min-height: 0;
+    padding-block: 64px;
+  }
+
+  .business-banner-content h2 {
+    font-size: 27px;
+  }
+
+  .business-banner-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .business-banner-button {
+    width: min(100%, 320px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .business-banner-button {
+    transition: none;
+  }
+}

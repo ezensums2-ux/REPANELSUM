@@ -80,14 +80,25 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (!isBusinessPage || window.location.hash !== '#business-intro') return;
+    if (!isBusinessPage) return;
 
-    window.requestAnimationFrame(() => {
-      document
-        .getElementById('business-materials-section')
-        ?.scrollIntoView({ behavior: 'smooth' });
-    });
+    if (window.location.hash === '#business-intro') {
+      window.requestAnimationFrame(() => {
+        document
+          .getElementById('business-materials-section')
+          ?.scrollIntoView({ behavior: 'smooth' });
+      });
+      return;
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [isBusinessPage]);
+
+  useEffect(() => {
+    if (isCustomStudioPage) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [isCustomStudioPage]);
 
   const navigateToCompany = () => {
     if (window.location.hash === '#company') {

@@ -16,9 +16,9 @@ const TOP_NAV_LINKS = [
 
 const POLICY_LINKS = [
   { label: '공지·소식', targetId: 'news' },
-  { label: '·문의하기', targetId: 'section-custom-studio' },
-  { label: '·이용약관', targetId: '' },
-  { label: '·개인정보처리방침', targetId: '' },
+  { label: '·문의하기', targetId: 'custom-studio' },
+  { label: '·이용약관', targetId: 'terms-kv' },
+  { label: '·개인정보처리방침', targetId: 'privacy-kv' },
 ];
 
 interface FooterProps {
@@ -27,19 +27,21 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNewsNavigate }) => {
   const handleLinkClick = (targetId: string) => {
-    if (!targetId) return;
+    const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
     if (targetId === 'home') {
       if (window.location.hash) window.location.hash = '';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollToTop();
       return;
     }
 
     if (targetId === 'company') {
       if (window.location.hash === '#company') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollToTop();
         return;
       }
       window.location.hash = targetId;
+      window.requestAnimationFrame(scrollToTop);
       return;
     }
     if (targetId === 'news') {
@@ -48,17 +50,37 @@ export const Footer: React.FC<FooterProps> = ({ onNewsNavigate }) => {
     }
     if (targetId === 'business' || targetId === 'custom-studio') {
       if (window.location.hash === `#${targetId}`) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollToTop();
         return;
       }
       window.location.hash = targetId;
+      window.requestAnimationFrame(scrollToTop);
       return;
     }
 
     const el = document.getElementById(targetId);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
+      return;
     }
+
+    if (targetId === 'section-bag-marquee' && window.location.hash) {
+      window.addEventListener(
+        'hashchange',
+        () => {
+          window.requestAnimationFrame(() => {
+            document
+              .getElementById(targetId)
+              ?.scrollIntoView({ behavior: 'smooth' });
+          });
+        },
+        { once: true },
+      );
+      window.location.hash = '';
+      return;
+    }
+
+    scrollToTop();
   };
 
   return (

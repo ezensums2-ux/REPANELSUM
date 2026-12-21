@@ -1,5 +1,5 @@
 .company-story-section {
-  padding: 100px var(--grid-margin) 120px;
+  padding: 80px var(--grid-margin) 120px;
   background-color: #fff;
 }
 
@@ -179,7 +179,7 @@
 
 @media (max-width: 767px) {
   .company-story-section {
-    padding: 64px var(--grid-margin) 72px;
+    padding: 80px var(--grid-margin) 72px;
   }
 
   .company-story-inner > h2 {

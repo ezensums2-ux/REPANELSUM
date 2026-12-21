@@ -19,6 +19,8 @@ import { BusinessProcessSection } from './components/BusinessProcessSection';
 import { BusinessArchiveSection } from './components/BusinessArchiveSection';
 import { BusinessBannerSection } from './components/BusinessBannerSection';
 import { SustainabilityKvSection } from './components/SustainabilityKvSection';
+import { SustainabilityValuesSection } from './components/SustainabilityValuesSection';
+import { SustainabilityCycleSection } from './components/SustainabilityCycleSection';
 import { BagMarqueeSection } from './components/BagMarqueeSection';
 import { CustomStudioSection } from './components/CustomStudioSection';
 import { Footer } from './components/Footer';
@@ -272,6 +274,8 @@ export function App() {
             onCustomStudioNavigate={navigateToCustomStudio}
             onNewsNavigate={navigateToNews}
           />
+          <SustainabilityValuesSection />
+          <SustainabilityCycleSection />
         </main>
         <Footer onNewsNavigate={navigateToNews} />
       </>

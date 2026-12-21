@@ -120,7 +120,7 @@
 
 @media (max-width: 1023px) {
   .business-materials-section {
-    padding-block: 64px 80px;
+    padding-block: 80px 80px;
   }
 
   .business-materials-inner h2 {
@@ -135,7 +135,7 @@
 
 @media (max-width: 767px) {
   .business-materials-section {
-    padding-block: 48px 64px;
+    padding-block: 80px 64px;
   }
 
   .business-materials-inner h2 {

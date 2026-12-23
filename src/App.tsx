@@ -20,7 +20,11 @@ import { BusinessArchiveSection } from './components/BusinessArchiveSection';
 import { BusinessBannerSection } from './components/BusinessBannerSection';
 import { SustainabilityKvSection } from './components/SustainabilityKvSection';
 import { SustainabilityValuesSection } from './components/SustainabilityValuesSection';
+import { SustainabilityPracticeSection } from './components/SustainabilityPracticeSection';
 import { SustainabilityCycleSection } from './components/SustainabilityCycleSection';
+import { SustainabilityRepairSection } from './components/SustainabilityRepairSection';
+import { SustainabilityReportSection } from './components/SustainabilityReportSection';
+import { SustainabilityClosingSection } from './components/SustainabilityClosingSection';
 import { BagMarqueeSection } from './components/BagMarqueeSection';
 import { CustomStudioSection } from './components/CustomStudioSection';
 import { Footer } from './components/Footer';
@@ -276,6 +280,10 @@ export function App() {
           />
           <SustainabilityValuesSection />
           <SustainabilityCycleSection />
+          <SustainabilityPracticeSection />
+          <SustainabilityRepairSection />
+          <SustainabilityReportSection />
+          <SustainabilityClosingSection />
         </main>
         <Footer onNewsNavigate={navigateToNews} />
       </>

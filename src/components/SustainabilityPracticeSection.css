@@ -1,0 +1,96 @@
+.sustainability-practice-section {
+  padding: 80px var(--grid-margin);
+  background-color: #fff;
+}
+
+.sustainability-practice-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.sustainability-practice-inner > h2 {
+  margin: 0 0 80px;
+  color: #353535;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.sustainability-practice-divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background-color: #353535;
+}
+
+.sustainability-practice-inner > .sustainability-practice-divider {
+  margin-bottom: 40px;
+}
+
+.sustainability-practice-list > .sustainability-practice-divider {
+  margin-block: 40px;
+}
+
+.sustainability-practice-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: 147px;
+}
+
+.sustainability-practice-item > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sustainability-practice-copy strong {
+  display: block;
+  color: #002bc8;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sustainability-practice-copy h3 {
+  margin: 10px 0 0;
+  color: #353535;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.sustainability-practice-copy p {
+  max-width: 464px;
+  margin: 30px 0 0;
+  color: #353535;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+@media (max-width: 1023px) {
+  .sustainability-practice-item {
+    gap: 48px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sustainability-practice-inner > h2 {
+    margin-bottom: 48px;
+    font-size: 30px;
+    text-align: left;
+  }
+
+  .sustainability-practice-item {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .sustainability-practice-list > .sustainability-practice-divider {
+    margin-block: 32px;
+  }
+}

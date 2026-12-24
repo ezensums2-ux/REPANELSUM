@@ -13,7 +13,9 @@ interface KvSectionProps {
   onBusinessIntroNavigate: () => void;
   onSustainabilityNavigate: () => void;
   onCustomStudioNavigate: () => void;
-  onNewsNavigate: () => void;
+  onNewsListNavigate: () => void;
+  onProjectNavigate: () => void;
+  onProjectArchiveNavigate: () => void;
 }
 
 export const KvSection: React.FC<KvSectionProps> = ({
@@ -24,7 +26,9 @@ export const KvSection: React.FC<KvSectionProps> = ({
   onBusinessIntroNavigate,
   onSustainabilityNavigate,
   onCustomStudioNavigate,
-  onNewsNavigate,
+  onNewsListNavigate,
+  onProjectNavigate,
+  onProjectArchiveNavigate,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const { isVisible: menuVisible, isFloating: menuFloating } =
@@ -96,7 +100,9 @@ export const KvSection: React.FC<KvSectionProps> = ({
         onBusinessIntroNavigate={onBusinessIntroNavigate}
         onSustainabilityNavigate={onSustainabilityNavigate}
         onCustomStudioNavigate={onCustomStudioNavigate}
-        onNewsNavigate={onNewsNavigate}
+        onNewsListNavigate={onNewsListNavigate}
+        onProjectNavigate={onProjectNavigate}
+        onProjectArchiveNavigate={onProjectArchiveNavigate}
       />
     </>
   );

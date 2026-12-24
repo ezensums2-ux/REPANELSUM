@@ -29,7 +29,11 @@ const VALUES = [
 ];
 
 export const SustainabilityValuesSection: React.FC = () => (
-  <section className="sustainability-values-section" aria-labelledby="sustainability-values-title">
+  <section
+    id="sustainability-values"
+    className="sustainability-values-section"
+    aria-labelledby="sustainability-values-title"
+  >
     <div className="sustainability-values-inner">
       <h2 id="sustainability-values-title">OUR SUSTAINABLE VALUES</h2>
       <p>REPANELSUM이 추구하는 세 가지 가치</p>

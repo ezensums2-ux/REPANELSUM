@@ -13,19 +13,23 @@ export interface BusinessKvNavigationProps {
   onBusinessIntroNavigate: () => void;
   onSustainabilityNavigate: () => void;
   onCustomStudioNavigate: () => void;
-  onNewsNavigate: () => void;
+  onNewsListNavigate: () => void;
+  onProjectNavigate: () => void;
+  onProjectArchiveNavigate: () => void;
 }
 
 interface BusinessKvSectionProps extends BusinessKvNavigationProps {
   title: string;
   description: string;
   ariaLabel: string;
+  backgroundImage?: string;
 }
 
 export const BusinessKvSection: React.FC<BusinessKvSectionProps> = ({
   title,
   description,
   ariaLabel,
+  backgroundImage = businessKv,
   onCompanyNavigate,
   onHomeNavigate,
   onBrandIntroNavigate,
@@ -33,7 +37,9 @@ export const BusinessKvSection: React.FC<BusinessKvSectionProps> = ({
   onBusinessIntroNavigate,
   onSustainabilityNavigate,
   onCustomStudioNavigate,
-  onNewsNavigate,
+  onNewsListNavigate,
+  onProjectNavigate,
+  onProjectArchiveNavigate,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const { isVisible: menuVisible, isFloating: menuFloating } =
@@ -43,7 +49,7 @@ export const BusinessKvSection: React.FC<BusinessKvSectionProps> = ({
     <>
       <section
         className="business-kv-section"
-        style={{ backgroundImage: `url(${businessKv})` }}
+        style={{ backgroundImage: `url(${backgroundImage})` }}
         aria-label={ariaLabel}
       >
         <button
@@ -81,7 +87,9 @@ export const BusinessKvSection: React.FC<BusinessKvSectionProps> = ({
         onBusinessIntroNavigate={onBusinessIntroNavigate}
         onSustainabilityNavigate={onSustainabilityNavigate}
         onCustomStudioNavigate={onCustomStudioNavigate}
-        onNewsNavigate={onNewsNavigate}
+        onNewsListNavigate={onNewsListNavigate}
+        onProjectNavigate={onProjectNavigate}
+        onProjectArchiveNavigate={onProjectArchiveNavigate}
       />
     </>
   );

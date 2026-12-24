@@ -10,7 +10,7 @@ const TOP_NAV_LINKS = [
   { label: 'HOME', targetId: 'home', icon: homeIcon },
   { label: '·COMPANY', targetId: 'company' },
   { label: '·BUSINESS', targetId: 'business' },
-  { label: '·PROJECT', targetId: 'section-bag-marquee' },
+  { label: '·PROJECT', targetId: 'project' },
   { label: '·CUSTOM STUDIO', targetId: 'custom-studio' },
 ];
 
@@ -48,7 +48,11 @@ export const Footer: React.FC<FooterProps> = ({ onNewsNavigate }) => {
       onNewsNavigate();
       return;
     }
-    if (targetId === 'business' || targetId === 'custom-studio') {
+    if (
+      targetId === 'business' ||
+      targetId === 'custom-studio' ||
+      targetId === 'project'
+    ) {
       if (window.location.hash === `#${targetId}`) {
         scrollToTop();
         return;
@@ -61,22 +65,6 @@ export const Footer: React.FC<FooterProps> = ({ onNewsNavigate }) => {
     const el = document.getElementById(targetId);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
-      return;
-    }
-
-    if (targetId === 'section-bag-marquee' && window.location.hash) {
-      window.addEventListener(
-        'hashchange',
-        () => {
-          window.requestAnimationFrame(() => {
-            document
-              .getElementById(targetId)
-              ?.scrollIntoView({ behavior: 'smooth' });
-          });
-        },
-        { once: true },
-      );
-      window.location.hash = '';
       return;
     }
 

@@ -67,6 +67,9 @@ interface NewsKvSectionProps {
   onSustainabilityNavigate: () => void;
   onCustomStudioNavigate: () => void;
   onNewsNavigate: () => void;
+  onNewsListNavigate: () => void;
+  onProjectNavigate: () => void;
+  onProjectArchiveNavigate: () => void;
   onProjectArticleNavigate: (articleId: NewsArticleId) => void;
   selectedCategory: NewsCategory;
   onCategoryChange: (category: NewsCategory) => void;
@@ -81,6 +84,9 @@ export const NewsKvSection: React.FC<NewsKvSectionProps> = ({
   onSustainabilityNavigate,
   onCustomStudioNavigate,
   onNewsNavigate,
+  onNewsListNavigate,
+  onProjectNavigate,
+  onProjectArchiveNavigate,
   onProjectArticleNavigate,
   selectedCategory,
   onCategoryChange,
@@ -241,7 +247,9 @@ export const NewsKvSection: React.FC<NewsKvSectionProps> = ({
         onBusinessIntroNavigate={onBusinessIntroNavigate}
         onSustainabilityNavigate={onSustainabilityNavigate}
         onCustomStudioNavigate={onCustomStudioNavigate}
-        onNewsNavigate={onNewsNavigate}
+        onNewsListNavigate={onNewsListNavigate}
+        onProjectNavigate={onProjectNavigate}
+        onProjectArchiveNavigate={onProjectArchiveNavigate}
       />
     </>
   );

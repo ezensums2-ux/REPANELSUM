@@ -13,7 +13,9 @@ interface MenuDrawerProps {
   onBusinessIntroNavigate?: () => void;
   onSustainabilityNavigate?: () => void;
   onCustomStudioNavigate?: () => void;
-  onNewsNavigate?: () => void;
+  onNewsListNavigate?: () => void;
+  onProjectNavigate?: () => void;
+  onProjectArchiveNavigate?: () => void;
 }
 
 const MENU_GROUPS = [
@@ -53,7 +55,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
   onBusinessIntroNavigate,
   onSustainabilityNavigate,
   onCustomStudioNavigate,
-  onNewsNavigate,
+  onNewsListNavigate,
+  onProjectNavigate,
+  onProjectArchiveNavigate,
 }) => {
   useEffect(() => {
     if (!isOpen) return;
@@ -104,6 +108,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   onClick={() => {
                     if (group.title === 'COMPANY') onCompanyNavigate?.();
                     if (group.title === 'BUSINESS') onBusinessNavigate?.();
+                    if (group.title === 'PROJECT') onProjectNavigate?.();
                     if (group.title === 'CUSTOM STUDIO') onCustomStudioNavigate?.();
                     onClose();
                   }}
@@ -119,9 +124,10 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         className="menu-col-sublink"
                         onClick={() => {
                           if (sub === '브랜드 소개') onBrandIntroNavigate?.();
-                          if (sub === '공지 · 소식') onNewsNavigate?.();
+                          if (sub === '공지 · 소식') onNewsListNavigate?.();
                           if (sub === '사업 소개') onBusinessIntroNavigate?.();
                           if (sub === '지속가능경영') onSustainabilityNavigate?.();
+                          if (sub === '업사이클링 사례') onProjectArchiveNavigate?.();
                           if (sub === '나만의 가방 만들기') onCustomStudioNavigate?.();
                           onClose();
                         }}
@@ -145,7 +151,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
               className="menu-action-btn"
               onClick={() => {
                 onClose();
-                onNewsNavigate?.();
+                onNewsListNavigate?.();
               }}
             >
               공지 · 소식
